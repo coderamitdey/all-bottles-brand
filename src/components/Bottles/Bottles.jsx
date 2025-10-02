@@ -1,7 +1,7 @@
 import React, { use, useEffect, useState } from 'react';
 import Bottle from '../Bottle/Bottle';
 import './Bottles.css'
-import { addToStoredCart, getStoreCart } from '../../utilities/localstorage';
+import { addToStoredCart, getStoreCart, removeFromCart } from '../../utilities/localstorage';
 import Cart from '../Cart/Cart';
 
 const Bottles = ({ bottlesPromise }) => {
@@ -39,12 +39,20 @@ const Bottles = ({ bottlesPromise }) => {
 
     }
 
+    const handleRemoveFromCart = id => {
+        console.log('remove item', id);
+
+        const remainingCart = cart.filter(bottle => bottle.id !== id);
+        setCart(remainingCart);
+        removeFromCart(id);
+    }
+
 
     return (
         <div>
             <h3>Bottles: {bottles.length}</h3>
             <p>Added to Cart: {cart.length}</p>
-            <Cart cart={cart}></Cart>
+            <Cart cart={cart} handleRemoveFromCart={handleRemoveFromCart}></Cart>
             <div className='bottles-container'>
                 {
                     bottles.map(bottle => <Bottle
